@@ -1,8 +1,8 @@
 # Belegfluss
 
-**An AI agent (in development) that reconciles supplier invoices with purchase orders, delivery notes and framework contracts, and only escalates what a human really needs to look at.**
+**An AI agent that reconciles supplier invoices with purchase orders, delivery notes and framework contracts, and only escalates what a human really needs to look at.**
 
-[![CI](https://github.com/<your-github-user>/belegfluss/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-github-user>/belegfluss/actions/workflows/ci.yml)
+[![CI](https://github.com/hamidram71/belegfluss/actions/workflows/ci.yml/badge.svg)](https://github.com/hamidram71/belegfluss/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12%20%7C%203.15-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -10,6 +10,17 @@
 > (RAG), the matching agent, a review UI with a human decision step, prompt-injection
 > defences, tracing, a read-only MCP server and an Azure deployment work and are evaluated
 > with a real model.
+
+**Kurz auf Deutsch:** Belegfluss gleicht Eingangsrechnungen automatisch mit Bestellung,
+Lieferschein und Rahmenvertrag ab (Drei-Wege-Abgleich plus Vertrag). XRechnung und ZUGFeRD werden
+ohne KI gelesen, PDFs und Scans mit einem Sprachmodell. Jede Abweichung wird mit der Vertragsklausel
+belegt, die sie beweist, und nur Rechnungen mit echten Abweichungen landen bei einem Menschen.
+
+**At a glance** (200 labelled synthetic sets, details under [Results](#results)):
+
+- End to end on extracted documents: 200 / 200 approve-or-review decisions correct, all 102 planted discrepancies found
+- 0 invented contract clauses or quotes; 46 / 46 prompt-injection attacks flagged
+- E-invoices (XRechnung, ZUGFeRD) need no model call at all
 
 ![Review UI: an invoice with two findings, each explained in German and backed by the highlighted contract sentence](docs/images/review-ui.png)
 
